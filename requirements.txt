@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+tensorflow-cpu==2.20.0rc0
+numpy
+opencv-python
+Pillow
+python-multipart
