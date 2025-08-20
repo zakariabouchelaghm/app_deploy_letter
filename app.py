@@ -33,6 +33,10 @@ async def predict(file: UploadFile = File(...)):
     img = cv2.resize(img, (32, 32))
     img = cv2.bitwise_not(img)
     img = img / 255.0
+    img = np.flip(img, 1)
+    # Undo rotation
+    img = cv2.rotate(img, cv2.ROTATE_90_COUNTERCLOCKWISE)
+    img = np.flip(img, 1)
     img_input = np.array(img, dtype="float32")
     img_input = np.expand_dims(img, axis=-1)   # (32, 32, 1)
     img_input = np.expand_dims(img_input, axis=0)  # (1, 32, 32, 1)
